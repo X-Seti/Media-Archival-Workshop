@@ -1,5 +1,7 @@
-#this belongs in root /ChangeLog.md - Version: 11
+#this belongs in root /ChangeLog.md - Version: 12
 
+- Dec 16 2026 - App Settings v112: panel effects use the theme's own gradient / fill / pattern colours (settings defaults always won, so light themes got near-black panels and Colors tab edits did nothing).
+- Dec 16 2026 - App Settings v112: panel effects keep group titles visible and clear when set to None; disabled controls are greyed; progress percentage readable on every theme. Amiga Workbench pattern colours lightened.
 - Dec 16 2026 - App Settings v111: Demo Window button - all controls, window parts and display options on one page, any theme or your unsaved changes, live. Use This passes the choice back.
 - Dec 16 2026 - App Settings v111: progress bars follow the theme (palette accent colour was never set); percentage centred with bevels on.
 - Dec 16 2026 - App Settings v110: picking a theme no longer writes white menus into it; colours a theme leaves out follow the theme (menu = button colour) and are not saved.
