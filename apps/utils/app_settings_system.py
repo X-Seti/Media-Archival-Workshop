@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/utils/app_settings_system.py - Version: 108
+#this belongs in apps/utils/app_settings_system.py - Version: 109
 # $vers" X-Seti - June26, 2025 - App Factory - Package theme settings
 
 """
@@ -2103,7 +2103,7 @@ class AppSettings:
         self.weapons_folder = self.current_settings.get('weapons_folder', self.default_settings['weapons_folder'])
 
 
-    def _generate_stylesheet(self, colors): #vers 11
+    def _generate_stylesheet(self, colors): #vers 12
         """Generate stylesheet from colors dict - shared by both classes.
         Colour transparency (current_settings color_alpha) becomes rgba()."""
         if not colors:
@@ -2444,7 +2444,15 @@ class AppSettings:
             color: {text_primary};
             border: 1px solid {border};
             border-radius: 4px;
-            padding: 3px;
+            padding: 1px;
+        }}
+        QToolBar QToolButton {{
+            padding: 0px;
+        }}
+        QToolButton#qt_toolbar_ext_button {{
+            background: transparent;
+            border: none;
+            padding: 0px;
         }}
         QToolButton:hover, QToolBar QToolButton:hover {{
             background-color: {button_hover};
@@ -4093,10 +4101,11 @@ BUTTON_STYLES_CSS = ('gradient_h', 'gradient_v', 'gradient_45', 'banded', 'bump'
                      'glass', 'soft', 'raised', 'inset', 'outline', 'pill')
 
 
-def button_bg_css(style: str, normal: str, alpha: float = 1.0) -> str: #vers 1
-    """QPushButton background / border CSS for a button style; alpha for see-through windows."""
+def button_bg_css(style: str, normal: str, alpha: float = 1.0) -> str: #vers 2
+    """Button background / border CSS for a button style; alpha for see-through windows."""
     from PyQt6.QtGui import QColor
-    c = QColor(normal)
+    c = parse_color(normal)                         # may be rgba() from colour transparency
+    alpha *= c.alphaF()
     def r(q): #vers 1
         return f"rgba({q.red()},{q.green()},{q.blue()},{round(alpha * 255)})"
     lt, dk, w, k = r(c.lighter(140)), r(c.darker(130)), r(QColor('white')), r(QColor('black'))

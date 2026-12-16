@@ -40,7 +40,6 @@ python3 launch.py
 ## Shared files
 
 Files in `apps/` that are not named `media_*` are copies from IMG Factory 1.6, which is the master.
-Newer here until copied back: `app_settings_system.py` v108, `appsys_ui_func.py` v15, `yellow_theme_light.json`.
 
 ## Tests
 

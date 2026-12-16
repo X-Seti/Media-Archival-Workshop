@@ -1,5 +1,6 @@
-#this belongs in root /ChangeLog.md - Version: 5
+#this belongs in root /ChangeLog.md - Version: 6
 
+- Dec 16 2026 - App Settings v109, now the same as IMG Factory: black buttons with transparency fixed, compact tool buttons.
 - Dec 16 2026 - Settings window: grouped, help shown under each field, Browse buttons, link to App Settings.
 - Dec 16 2026 - Import / export HandBrake presets: files, or the whole collection from HandBrake.
 - Dec 16 2026 - Add / Remove moved into the Locations title bar, media tabs into the Media title bar.
@@ -7,7 +8,6 @@
 - Dec 16 2026 - App Settings v108: theme palette is put back when Plasma replaces it (dark dividers and buttons on light themes).
 - Dec 16 2026 - App Settings v108: all buttons and menus use button_normal; splitters and dock dividers use splitter_color_background.
 - Dec 16 2026 - App Settings v108: sliders, spin buttons and pressed tool buttons are themed. Yellow theme splitter colour fixed.
-- TODO - Copy App Settings v108, appsys_ui_func v15 and the yellow theme to IMG Factory and App-Settings-System.
 - Dec 16 2026 - Renamed from MediaArc to Media Archival Workshop; settings and database unchanged.
 - Dec 16 2026 - First version: scan, encode queue, checked copy, source / output compare, export / import over SSH.
 - Dec 16 2026 - Built from Auto-Handbrake, Ssh_sync and the Pi Drives / relay scripts, on the COL Workshop layout.
