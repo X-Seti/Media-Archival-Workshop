@@ -22,6 +22,7 @@ python3 launch.py
 
 ## Notes
 
+- The 480p / 576p / 720p / 1080p buttons switch to the same preset at that size, when there is one.
 - AV1 keeps the preset's size, audio and filters; only the video encoder changes.
 - AV1 (hardware) shows only when HandBrakeCLI reports a hardware AV1 encoder.
 - Your presets are listed first. Import / Export on the Encode ribbon take HandBrake .json files,

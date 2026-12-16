@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_setup_ui_func.py - Version: 4
+#this belongs in apps/components/Media_Archival/depends/media_setup_ui_func.py - Version: 5
 # X-Seti - December16 2026 - Media Archival Workshop - UI setup
 
 """
@@ -41,6 +41,7 @@ from PyQt6.QtWidgets import (
 
 from apps.app_info import App_name
 from apps.components.Media_Archival.depends.media_viewport import MediaViewport
+from apps.core.media_presets import SIZES
 from apps.methods.dock_panels import add_outer_dock, add_title_widget, make_outer_mw
 from apps.methods.imgfactory_svg_icons import SVGIconFactory
 from apps.methods.statusbar_func import register_statusbar
@@ -246,7 +247,7 @@ class MediaSetupUIMixin(TitlebarMixin): #vers 1
         outer.addWidget(self._inner_mw)
         return panel
 
-    def _build_toolbars(self, mw): #vers 2
+    def _build_toolbars(self, mw): #vers 3
         """Encode, Queue, Library and View ribbons."""
         self._ribbon_actions = []
         px = self.config.load().get("icon_scale", 20)
@@ -288,6 +289,15 @@ class MediaSetupUIMixin(TitlebarMixin): #vers 1
         self.quality_spin.setToolTip("AV1 quality: lower is better and bigger")
         for widget in (self.mode_combo, self.preset_combo, self.av1_combo, self.quality_spin):
             tb.addWidget(widget).setObjectName(widget.toolTip())
+        tb.addSeparator()
+        self._size_acts = {}
+        for size in SIZES:
+            act = QAction(f"{size}p", mw)
+            act.setCheckable(True)
+            act.setToolTip(f"This preset at {size}p")
+            act.triggered.connect(lambda _checked=False, s=size: self._set_size(s))
+            tb.addAction(act)
+            self._size_acts[size] = act
         tb.addSeparator()
         _act(tb, "Import HandBrake Presets", 'open_icon', self._import_presets)
         _act(tb, "Export HandBrake Presets", 'save_icon', self._export_presets)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in tests/test_presets.py - Version: 2
+#this belongs in tests/test_presets.py - Version: 3
 # X-Seti - December16 2026 - Media Archival Workshop - Preset tests
 
 """
@@ -13,6 +13,8 @@ Preset tests - import, clashes and export, checked with real HandBrakeCLI.
 # test_export_works_in_handbrake
 # test_handbrake_collection
 # test_import_twice_adds_nothing
+# test_preset_folder_is_complete
+# test_sizes
 
 import json
 import subprocess
@@ -89,3 +91,20 @@ def test_export_works_in_handbrake(tmp_path): #vers 1
             out.unlink()
     assert len(names) == len(docs) + 1 and len(written) >= 2
     assert all(len({v.get("VersionMajor") for v in [json.loads(p.read_text())]}) == 1 for p in written)
+
+
+def test_sizes(): #vers 1
+    assert mp.sibling_name("H.265 (NVEnc) 576p30 (QC36)", 1080) == "H.265 (NVEnc) 1080p30 (QC36)"
+    assert mp.sibling_name("No size", 720) == ""
+    assert sorted(["A 1080p30", "A 480p30", "A 720p30"], key=mp.sort_key) == ["A 480p30", "A 720p30", "A 1080p30"]
+
+
+def test_preset_folder_is_complete(): #vers 1
+    """File name, preset name and size agree; every preset has all four sizes."""
+    found = mp.load_user_presets(ROOT / "presets")
+    for path in (ROOT / "presets").glob("*.json"):
+        assert [name for name, _doc in mp.read_preset_file(path)] == [path.stem]
+    for name, doc in found.items():
+        size = next(s for s in mp.SIZES if mp.sibling_name(name, s) == name)
+        assert doc["PresetList"][0]["PictureHeight"] == size
+        assert all(mp.sibling_name(name, s) in found for s in mp.SIZES)

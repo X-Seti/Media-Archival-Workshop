@@ -1,5 +1,6 @@
-#this belongs in root /ChangeLog.md - Version: 7
+#this belongs in root /ChangeLog.md - Version: 8
 
+- Dec 16 2026 - Presets: AV1 NVENC, H.264, H.265 and H.265 NVENC at 480p, 576p, 720p, 1080p. Encode ribbon gets 480p / 576p / 720p / 1080p buttons.
 - Dec 16 2026 - Tests use their own presets (tests/presets), so the presets folder can change freely.
 - Dec 16 2026 - App Settings v109, now the same as IMG Factory: black buttons with transparency fixed, compact tool buttons.
 - Dec 16 2026 - Settings window: grouped, help shown under each field, Browse buttons, link to App Settings.

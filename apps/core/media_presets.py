@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/core/media_presets.py - Version: 1
+#this belongs in apps/core/media_presets.py - Version: 2
 # X-Seti - December16 2026 - Media Archival Workshop - HandBrake preset files
 
 """
@@ -15,6 +15,8 @@ Presets - read, import and export HandBrake preset json files.
 # read_preset_file
 # save_imported
 # _same
+# sibling_name
+# sort_key
 # _version
 
 import copy
@@ -22,6 +24,9 @@ import hashlib
 import json
 import re
 from pathlib import Path
+
+SIZES = (480, 576, 720, 1080)
+_SIZE = re.compile(r"(?<!\d)(?:480|576|720|1080)(?=p)")
 
 # HandBrake's own saved presets: normal install, Flatpak
 HANDBRAKE_FILES = ("~/.config/ghb/presets.json", "~/.var/app/fr.handbrake.ghb/config/ghb/presets.json")
@@ -76,6 +81,17 @@ def load_user_presets(*folders) -> dict: #vers 1
             except (OSError, ValueError) as e:
                 print(f"Preset file skipped: {path.name}: {e}")
     return found
+
+
+def sibling_name(name, size) -> str: #vers 1
+    """Same preset name at another size; "" when the name has no size."""
+    return _SIZE.sub(str(size), name, count=1) if _SIZE.search(name) else ""
+
+
+def sort_key(name) -> list: #vers 1
+    """480p before 1080p."""
+    return [(0, int(part), "") if part.isdigit() else (1, 0, part.lower())
+            for part in re.split(r"(\d+)", name) if part]
 
 
 def find_handbrake_presets() -> Path | None: #vers 1

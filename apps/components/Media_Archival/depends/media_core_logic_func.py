@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_core_logic_func.py - Version: 3
+#this belongs in apps/components/Media_Archival/depends/media_core_logic_func.py - Version: 4
 # X-Seti - December16 2026 - Media Archival Workshop - Queue and transfer logic
 
 """
@@ -88,10 +88,11 @@ class MediaCoreLogicMixin: #vers 1
         return (self.mode_combo.currentData(), self.preset_combo.currentText(),
                 self.av1_combo.currentData() or "", self.quality_spin.value())
 
-    def _encode_choice_changed(self, *_args): #vers 1
+    def _encode_choice_changed(self, *_args): #vers 2
         mode, preset, encoder, quality = self._encode_choice()
         self.config.set(encode_mode=mode, preset=preset, av1_quality=quality,
                         **({"av1_encoder": encoder} if encoder else {}))
+        self._update_size_buttons()
         self._update_actions()
 
     def _update_actions(self): #vers 1

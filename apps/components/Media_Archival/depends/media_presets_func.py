@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_presets_func.py - Version: 1
+#this belongs in apps/components/Media_Archival/depends/media_presets_func.py - Version: 2
 # X-Seti - December16 2026 - Media Archival Workshop - Preset import / export
 
 """
@@ -14,6 +14,8 @@ Preset import / export - Encode ribbon buttons and their dialogs.
 # _pick_presets
 # _preset_folders
 # _reload_user_presets
+# _set_size
+# _update_size_buttons
 
 from pathlib import Path
 
@@ -38,15 +40,31 @@ class MediaPresetsMixin: #vers 1
         """Update in place; a running queue sees new presets."""
         self.user_presets.update(mp.load_user_presets(*self._preset_folders()))
 
-    def _fill_presets(self, select=""): #vers 1
+    def _fill_presets(self, select=""): #vers 2
         """Preset list: yours first, then HandBrake's."""
         combo = self.preset_combo
         wanted = select or combo.currentText() or self.config.get("preset")
         combo.blockSignals(True)
         combo.clear()
-        combo.addItems([*self.user_presets, *(p for p in self._builtin_presets if p not in self.user_presets)])
+        combo.addItems([*sorted(self.user_presets, key=mp.sort_key), *(p for p in self._builtin_presets if p not in self.user_presets)])
         combo.setCurrentIndex(max(0, combo.findText(wanted)))
         combo.blockSignals(False)
+        self._update_size_buttons()
+
+    def _set_size(self, size): #vers 1
+        """Switch to the same preset at another size."""
+        index = self.preset_combo.findText(mp.sibling_name(self.preset_combo.currentText(), size))
+        if index >= 0:
+            self.preset_combo.setCurrentIndex(index)
+        self._update_size_buttons()
+
+    def _update_size_buttons(self): #vers 1
+        """Tick the current size; sizes without a matching preset are off."""
+        current = self.preset_combo.currentText()
+        for size, act in self._size_acts.items():
+            name = mp.sibling_name(current, size)
+            act.setChecked(bool(name) and name == current)
+            act.setEnabled(bool(name) and self.preset_combo.findText(name) >= 0)
 
     def _import_presets(self): #vers 1
         """Files, or HandBrake's own collection when found."""
@@ -113,7 +131,7 @@ class MediaPresetsMixin: #vers 1
         layout = QVBoxLayout(dialog)
         names = QListWidget()
         names.setAlternatingRowColors(True)
-        for name in self.user_presets:
+        for name in sorted(self.user_presets, key=mp.sort_key):
             item = QListWidgetItem(name)
             item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
             item.setCheckState(Qt.CheckState.Checked)
