@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/core/media_encoder.py - Version: 2
+#this belongs in apps/core/media_encoder.py - Version: 3
 # X-Seti - December16 2026 - Media Archival Workshop - HandBrake encoder
 
 """
@@ -13,7 +13,6 @@ Encoder - HandBrakeCLI presets, hardware AV1 and output checks.
 # EncodeError
 # EncodeStopped
 # list_encoders
-# load_user_presets
 # make_av1_document
 # parse_progress
 # preset_document
@@ -79,18 +78,6 @@ def builtin_presets(cli) -> list: #vers 1
             if re.match(r"    \S", ln)]
 
 
-def load_user_presets(*folders) -> dict: #vers 1
-    """Preset name: json document holding just that preset."""
-    found = {}
-    for folder in folders:
-        for path in sorted(Path(folder).glob("*.json")):
-            doc = json.loads(path.read_text(encoding="utf-8"))
-            for preset in doc.get("PresetList", []):
-                if preset.get("PresetName") and not preset.get("Folder"):
-                    found[preset["PresetName"]] = {**doc, "PresetList": [preset]}
-    return found
-
-
 def preset_document(cli, name, user_presets, work_dir) -> dict: #vers 1
     """Preset json: the user's own, else exported from HandBrake."""
     if name in user_presets:
@@ -116,11 +103,13 @@ def make_av1_document(document, encoder, quality) -> dict: #vers 1
     return doc
 
 
-def target_path(source, document, mp4_extension=".m4v") -> Path: #vers 1
+def target_path(source, document, mp4_extension=".m4v") -> Path: #vers 2
     """Output beside the source, named by the preset's real container."""
     source = Path(source)
-    ext = {"av_mp4": mp4_extension, "av_mkv": ".mkv",
-           "av_webm": ".webm"}[document["PresetList"][0]["FileFormat"]]
+    kind = document["PresetList"][0]["FileFormat"].removeprefix("av_")      # old presets: no av_
+    ext = {"mp4": mp4_extension, "m4v": mp4_extension, "mkv": ".mkv", "webm": ".webm"}.get(kind)
+    if ext is None:
+        raise EncodeError(f"Unknown file format in the preset: {kind}")
     target = source.with_suffix(ext)
     if target.name.lower() == source.name.lower():
         target = source.with_name(f"{source.stem} - converted{ext}")

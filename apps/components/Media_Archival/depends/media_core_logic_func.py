@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_core_logic_func.py - Version: 2
+#this belongs in apps/components/Media_Archival/depends/media_core_logic_func.py - Version: 3
 # X-Seti - December16 2026 - Media Archival Workshop - Queue and transfer logic
 
 """
@@ -42,9 +42,7 @@ from PyQt6.QtCore import QTimer
 from apps.components.Media_Archival.depends.media_list_func import STATUS_TEXT
 from apps.components.Media_Archival.depends.media_workers import (
     JobThread, ScanThread, ToolsThread, TransferThread)
-from apps.core.media_encoder import AV1_HARDWARE, load_user_presets
-
-PRESET_DIR = Path(__file__).resolve().parents[4] / "presets"
+from apps.core.media_encoder import AV1_HARDWARE
 
 
 class MediaCoreLogicMixin: #vers 1
@@ -52,20 +50,16 @@ class MediaCoreLogicMixin: #vers 1
 
     # - HandBrake presets and encoders
 
-    def _load_tools(self): #vers 1
+    def _load_tools(self): #vers 2
         """Look up presets and AV1 encoders in the background."""
         self._tools_ok = False
-        try:
-            self.user_presets = load_user_presets(PRESET_DIR)
-        except (OSError, ValueError) as e:
-            self.user_presets = {}
-            self._log(f"Cannot read presets folder: {e}")
+        self._reload_user_presets()
         self.tools_thread = ToolsThread(self.config.get("handbrake_command"), self)
         self.tools_thread.ready.connect(self._tools_ready)
         self.tools_thread.start()
         self._update_actions()
 
-    def _tools_ready(self, builtin, encoders, problem): #vers 1
+    def _tools_ready(self, builtin, encoders, problem): #vers 2
         """Fill the Encode ribbon."""
         self._tools_ok = not problem
         if problem:
@@ -73,9 +67,6 @@ class MediaCoreLogicMixin: #vers 1
             self._log(problem)
         for combo in (self.mode_combo, self.preset_combo, self.av1_combo, self.quality_spin):
             combo.blockSignals(True)
-        self.preset_combo.clear()
-        self.preset_combo.addItems([*self.user_presets, *(p for p in builtin if p not in self.user_presets)])
-        self.preset_combo.setCurrentIndex(max(0, self.preset_combo.findText(self.config.get("preset"))))
         self.av1_combo.clear()
         for name in encoders:
             self.av1_combo.addItem(AV1_HARDWARE[name][0], name)
@@ -86,6 +77,8 @@ class MediaCoreLogicMixin: #vers 1
         self.quality_spin.setValue(int(self.config.get("av1_quality")))
         for combo in (self.mode_combo, self.preset_combo, self.av1_combo, self.quality_spin):
             combo.blockSignals(False)
+        self._builtin_presets = builtin
+        self._fill_presets()
         if not encoders and not problem:
             self._log("No hardware AV1 encoder found by HandBrakeCLI; AV1 is off")
         self._update_actions()

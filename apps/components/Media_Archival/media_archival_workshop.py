@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/media_archival_workshop.py - Version: 2
+#this belongs in apps/components/Media_Archival/media_archival_workshop.py - Version: 3
 # X-Seti - December16 2026 - Media Archival Workshop - Main window
 
 """
@@ -20,6 +20,7 @@ from PyQt6.QtWidgets import QWidget
 from apps.app_info import App_name
 from apps.components.Media_Archival.depends.media_core_logic_func import MediaCoreLogicMixin
 from apps.components.Media_Archival.depends.media_list_func import MediaListMixin
+from apps.components.Media_Archival.depends.media_presets_func import MediaPresetsMixin
 from apps.components.Media_Archival.depends.media_settings_func import MediaSettingsMixin
 from apps.components.Media_Archival.depends.media_setup_ui_func import MediaSetupUIMixin
 from apps.components.Media_Archival.depends.media_win_func import MediaWindowMixin
@@ -46,11 +47,12 @@ from apps.utils.app_settings_system import AppSettings
 # MediaSetupUIMixin - media_setup_ui_func.py
 # MediaCoreLogicMixin - media_core_logic_func.py
 # MediaListMixin - media_list_func.py
+# MediaPresetsMixin - media_presets_func.py
 # MediaSettingsMixin - media_settings_func.py
 
 
 class MediaArchivalWorkshop(MediaWindowMixin, MediaSetupUIMixin, MediaCoreLogicMixin, MediaListMixin,
-                            MediaSettingsMixin, RibbonIconsMixin, DockPanelsMixin, ToolMenuMixin, QWidget): #vers 1
+                            MediaPresetsMixin, MediaSettingsMixin, RibbonIconsMixin, DockPanelsMixin, ToolMenuMixin, QWidget): #vers 1
     """Main window."""
 
     workshop_closed = pyqtSignal()
@@ -80,6 +82,7 @@ class MediaArchivalWorkshop(MediaWindowMixin, MediaSetupUIMixin, MediaCoreLogicM
         self.db.reset_interrupted()
         self.scan_thread = self.job_thread = self.transfer_thread = self.tools_thread = None
         self._tools_ok, self._job_stage, self.user_presets = False, None, {}
+        self._builtin_presets = []
         self._row_items, self._thumbs = {}, {}
         self._preview_path, self._preview_info = "", {}
         self.corner_size, self.resize_corner, self.hover_corner = 20, None, None

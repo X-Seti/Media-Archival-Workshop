@@ -1,5 +1,7 @@
-#this belongs in root /ChangeLog.md - Version: 4
+#this belongs in root /ChangeLog.md - Version: 5
 
+- Dec 16 2026 - Settings window: grouped, help shown under each field, Browse buttons, link to App Settings.
+- Dec 16 2026 - Import / export HandBrake presets: files, or the whole collection from HandBrake.
 - Dec 16 2026 - Add / Remove moved into the Locations title bar, media tabs into the Media title bar.
 - Dec 16 2026 - Launcher uses Qt Fusion style: Kvantum drew dark dialogs and checkboxes over light themes.
 - Dec 16 2026 - App Settings v108: theme palette is put back when Plasma replaces it (dark dividers and buttons on light themes).

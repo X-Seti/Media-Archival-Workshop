@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_setup_ui_func.py - Version: 3
+#this belongs in apps/components/Media_Archival/depends/media_setup_ui_func.py - Version: 4
 # X-Seti - December16 2026 - Media Archival Workshop - UI setup
 
 """
@@ -246,7 +246,7 @@ class MediaSetupUIMixin(TitlebarMixin): #vers 1
         outer.addWidget(self._inner_mw)
         return panel
 
-    def _build_toolbars(self, mw): #vers 1
+    def _build_toolbars(self, mw): #vers 2
         """Encode, Queue, Library and View ribbons."""
         self._ribbon_actions = []
         px = self.config.load().get("icon_scale", 20)
@@ -288,6 +288,9 @@ class MediaSetupUIMixin(TitlebarMixin): #vers 1
         self.quality_spin.setToolTip("AV1 quality: lower is better and bigger")
         for widget in (self.mode_combo, self.preset_combo, self.av1_combo, self.quality_spin):
             tb.addWidget(widget).setObjectName(widget.toolTip())
+        tb.addSeparator()
+        _act(tb, "Import HandBrake Presets", 'open_icon', self._import_presets)
+        _act(tb, "Export HandBrake Presets", 'save_icon', self._export_presets)
         mw.addToolBarBreak()
 
         tb = _tb("Queue")

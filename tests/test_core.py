@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in tests/test_core.py - Version: 2
+#this belongs in tests/test_core.py - Version: 3
 # X-Seti - December16 2026 - Media Archival Workshop - Core tests
 
 """
@@ -37,6 +37,7 @@ from apps.core import media_jobs, media_transfer
 from apps.core.media_config import MediaConfig
 from apps.core.media_database import MediaDatabase
 from apps.core.media_jobs import JobRunner
+from apps.core.media_presets import load_user_presets
 from apps.core.media_scanner import scan_locations
 
 USER_PRESET = "5. Fast H.265 1080p30 A-Passtru-19:6 (modified)"
@@ -62,7 +63,7 @@ def rig(tmp_path): #vers 1
             return scan_locations([{"name": "lib", "path": str(self.lib)}], self.db, 0, stable)
     r = Rig()
     r.lib.mkdir()
-    r.run = JobRunner(r.db, r.cfg, enc.load_user_presets(ROOT / "presets"), tmp_path / "work",
+    r.run = JobRunner(r.db, r.cfg, load_user_presets(ROOT / "presets"), tmp_path / "work",
                       lambda *a: r.events.append(a), lambda: r.stopping)
     return r
 
@@ -145,7 +146,7 @@ def test_stop_requeues(rig): #vers 1
 
 
 def test_av1_document(rig, monkeypatch): #vers 1
-    doc = enc.load_user_presets(ROOT / "presets")[USER_PRESET]
+    doc = load_user_presets(ROOT / "presets")[USER_PRESET]
     av1 = enc.make_av1_document(doc, "nvenc_av1", 30)["PresetList"][0]
     assert (av1["VideoEncoder"], av1["VideoQualitySlider"], av1["PictureWidth"]) == ("nvenc_av1", 30.0, 1280)
     assert doc["PresetList"][0]["VideoEncoder"] == "x265"

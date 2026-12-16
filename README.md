@@ -24,7 +24,8 @@ python3 launch.py
 
 - AV1 keeps the preset's size, audio and filters; only the video encoder changes.
 - AV1 (hardware) shows only when HandBrakeCLI reports a hardware AV1 encoder.
-- HandBrake presets (.json) in `presets/` are listed first.
+- Your presets are listed first. Import / Export on the Encode ribbon take HandBrake .json files,
+  or your whole collection from HandBrake. Imports are kept in `~/.local/share/media_archival/presets`.
 - Encodes are made in a local work folder, then copied as a hidden file, verified (SHA-256) and renamed.
 - If the drive drops during the copy, the encode is kept. Queue the file again to repeat only the copy.
 - Existing files are never overwritten; that file is marked Skipped.
