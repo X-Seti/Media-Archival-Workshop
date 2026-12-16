@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in root /launch.py - Version: 2
+#this belongs in root /launch.py - Version: 3
 # X-Seti - December16 2026 - Media Archival Workshop - Launcher
 
 """
@@ -24,7 +24,7 @@ def configure_display(): #vers 1
         os.environ.setdefault("QT_QPA_PLATFORM", "xcb")
 
 
-def main() -> int: #vers 1
+def main() -> int: #vers 2
     configure_display()
     try:
         from PyQt6.QtCore import QLockFile
@@ -37,6 +37,7 @@ def main() -> int: #vers 1
     from apps.core.media_config import get_data_dir
     app = QApplication(sys.argv)
     app.setApplicationName(App_name)
+    app.setStyle("Fusion")                          # Kvantum / Breeze paint over our themes
     lock = QLockFile(str(get_data_dir() / "running.lock"))
     lock.setStaleLockTime(0)                        # only a dead process frees it
     if not lock.tryLock(100):
