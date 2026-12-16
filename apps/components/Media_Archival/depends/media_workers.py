@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_workers.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Background threads
+#this belongs in apps/components/Media_Archival/depends/media_workers.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Background threads
 
 """
 Workers - scan, encode, frame grab, HandBrake lookup and SSH transfer threads.

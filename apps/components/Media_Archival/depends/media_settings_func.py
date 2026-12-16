@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_settings_func.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Settings dialog
+#this belongs in apps/components/Media_Archival/depends/media_settings_func.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Settings dialog
 
 """
 Settings - encoding, scanning and transfer options. Themes: App Settings System.

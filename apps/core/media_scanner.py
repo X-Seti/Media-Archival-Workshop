@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/core/media_scanner.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Location scanner
+#this belongs in apps/core/media_scanner.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Location scanner
 
 """
 Scanner - finds finished video files in the saved locations.

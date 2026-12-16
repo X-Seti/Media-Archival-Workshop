@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/core/media_encoder.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - HandBrake encoder
+#this belongs in apps/core/media_encoder.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - HandBrake encoder
 
 """
 Encoder - HandBrakeCLI presets, hardware AV1 and output checks.

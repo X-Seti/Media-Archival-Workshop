@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_list_func.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Lists
+#this belongs in apps/components/Media_Archival/depends/media_list_func.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Lists
 
 """
 Lists - locations, media table, thumbnails and frame preview.

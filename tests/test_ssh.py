@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in tests/test_ssh.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - SSH transfer tests
+#this belongs in tests/test_ssh.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - SSH transfer tests
 
 """
 SSH tests - export / import through a private local sshd.

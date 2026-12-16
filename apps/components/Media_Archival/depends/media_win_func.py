@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_win_func.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Window functions
+#this belongs in apps/components/Media_Archival/depends/media_win_func.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Window functions
 
 """
 Window - frameless move, corner resize, theme and fonts (COL Workshop layout).

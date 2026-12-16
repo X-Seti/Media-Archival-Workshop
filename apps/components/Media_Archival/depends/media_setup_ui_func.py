@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_setup_ui_func.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - UI setup
+#this belongs in apps/components/Media_Archival/depends/media_setup_ui_func.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - UI setup
 
 """
 UI - titlebar, ribbons, docks, viewport and status bar (COL Workshop layout).

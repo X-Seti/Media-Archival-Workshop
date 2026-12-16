@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in root /launch.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Launcher
+#this belongs in root /launch.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Launcher
 
 """
 Launcher - starts the workshop; only one copy runs at a time.

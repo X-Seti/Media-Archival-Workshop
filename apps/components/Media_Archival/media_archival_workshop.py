@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/media_archival_workshop.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Main window
+#this belongs in apps/components/Media_Archival/media_archival_workshop.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Main window
 
 """
 Media archival workshop - main window, built on the COL Workshop layout.

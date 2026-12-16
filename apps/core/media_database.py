@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/core/media_database.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Media database
+#this belongs in apps/core/media_database.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Media database
 
 """
 Media database - every known file, its job settings and result.

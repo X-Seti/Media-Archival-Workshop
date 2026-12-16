@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/core/media_jobs.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Job runner
+#this belongs in apps/core/media_jobs.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Job runner
 
 """
 Jobs - encode locally, check, copy beside the source, record the result.

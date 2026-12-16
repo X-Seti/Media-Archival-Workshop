@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/core/media_config.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Settings file
+#this belongs in apps/core/media_config.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Settings file
 
 """
 Settings - one json shared with the ribbon and dock layout code.

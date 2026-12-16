@@ -1,4 +1,4 @@
-# MediaArc-Workshop
+# Media Archival Workshop
 Tool for media archival and preservation
 
 X-Seti - December 2026 - Build 1

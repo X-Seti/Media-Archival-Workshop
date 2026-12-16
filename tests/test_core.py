@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in tests/test_core.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Core tests
+#this belongs in tests/test_core.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Core tests
 
 """
 Core tests - real HandBrakeCLI, ffmpeg and file copies. Run: python3 -m pytest tests

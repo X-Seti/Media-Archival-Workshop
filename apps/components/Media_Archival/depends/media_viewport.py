@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_viewport.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - Video frame viewport
+#this belongs in apps/components/Media_Archival/depends/media_viewport.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - Video frame viewport
 
 """
 Viewport - source and encoded frame in one view, with a drag divider to compare.

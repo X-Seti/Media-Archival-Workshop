@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-#this belongs in apps/core/media_transfer.py - Version: 1
-# X-Seti - December16 2026 - MediaArc Workshop - File transfer
+#this belongs in apps/core/media_transfer.py - Version: 2
+# X-Seti - December16 2026 - Media Archival Workshop - File transfer
 
 """
 Transfer - checked copies to media drives, and export / import over SSH.
@@ -30,7 +30,7 @@ import subprocess
 import time
 from pathlib import Path
 
-PARTIAL_DIR = ".mediaarc-partial"
+PARTIAL_DIR = ".media-archival-partial"
 _CHUNK = 4 * 1024 * 1024
 
 
