@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in tests/test_core.py - Version: 3
+#this belongs in tests/test_core.py - Version: 4
 # X-Seti - December16 2026 - Media Archival Workshop - Core tests
 
 """
@@ -63,7 +63,7 @@ def rig(tmp_path): #vers 1
             return scan_locations([{"name": "lib", "path": str(self.lib)}], self.db, 0, stable)
     r = Rig()
     r.lib.mkdir()
-    r.run = JobRunner(r.db, r.cfg, load_user_presets(ROOT / "presets"), tmp_path / "work",
+    r.run = JobRunner(r.db, r.cfg, load_user_presets(ROOT / "tests" / "presets"), tmp_path / "work",
                       lambda *a: r.events.append(a), lambda: r.stopping)
     return r
 
@@ -146,7 +146,7 @@ def test_stop_requeues(rig): #vers 1
 
 
 def test_av1_document(rig, monkeypatch): #vers 1
-    doc = load_user_presets(ROOT / "presets")[USER_PRESET]
+    doc = load_user_presets(ROOT / "tests" / "presets")[USER_PRESET]
     av1 = enc.make_av1_document(doc, "nvenc_av1", 30)["PresetList"][0]
     assert (av1["VideoEncoder"], av1["VideoQualitySlider"], av1["PictureWidth"]) == ("nvenc_av1", 30.0, 1280)
     assert doc["PresetList"][0]["VideoEncoder"] == "x265"

@@ -1,5 +1,6 @@
-#this belongs in root /ChangeLog.md - Version: 6
+#this belongs in root /ChangeLog.md - Version: 7
 
+- Dec 16 2026 - Tests use their own presets (tests/presets), so the presets folder can change freely.
 - Dec 16 2026 - App Settings v109, now the same as IMG Factory: black buttons with transparency fixed, compact tool buttons.
 - Dec 16 2026 - Settings window: grouped, help shown under each field, Browse buttons, link to App Settings.
 - Dec 16 2026 - Import / export HandBrake presets: files, or the whole collection from HandBrake.

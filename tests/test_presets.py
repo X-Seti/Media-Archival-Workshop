@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in tests/test_presets.py - Version: 1
+#this belongs in tests/test_presets.py - Version: 2
 # X-Seti - December16 2026 - Media Archival Workshop - Preset tests
 
 """
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from apps.core import media_presets as mp
 
-BUNDLED = sorted((ROOT / "presets").glob("*.json"))
+BUNDLED = sorted((ROOT / "tests" / "presets").glob("*.json"))
 
 
 def make(name, quality=30, **extra): #vers 1
@@ -73,7 +73,7 @@ def test_clash_choices(tmp_path): #vers 1
 
 def test_export_works_in_handbrake(tmp_path): #vers 1
     """HandBrakeCLI finds every exported preset; versions are not mixed."""
-    docs = list(mp.load_user_presets(ROOT / "presets").values())
+    docs = list(mp.load_user_presets(ROOT / "tests" / "presets").values())
     old = {"PresetList": [make("Old one")], "VersionMajor": 47, "VersionMinor": 0, "VersionMicro": 0}
     written = mp.export_presets([*docs, old], tmp_path / "mine.json")
     names = []
