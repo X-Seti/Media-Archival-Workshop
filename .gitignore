@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.log
+# App Settings System saves here; may hold personal folder paths
+apps/appfactory.settings.json
