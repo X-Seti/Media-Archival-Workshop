@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Media_Archival/depends/media_setup_ui_func.py - Version: 2
+#this belongs in apps/components/Media_Archival/depends/media_setup_ui_func.py - Version: 3
 # X-Seti - December16 2026 - Media Archival Workshop - UI setup
 
 """
@@ -27,6 +27,7 @@ UI - titlebar, ribbons, docks, viewport and status bar (COL Workshop layout).
 # setup_ui
 # _titlebar_actions
 # _titlebar_title
+# _title_button
 # _toolbar_context_menu
 
 from datetime import datetime
@@ -36,11 +37,11 @@ from PyQt6.QtGui import QAction, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QFrame, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
     QListWidget, QMainWindow, QPlainTextEdit, QProgressBar, QPushButton, QSlider, QSpinBox,
-    QStackedWidget, QTabWidget, QTableWidget, QToolBar, QVBoxLayout, QWidget)
+    QStackedWidget, QTabBar, QTableWidget, QToolBar, QToolButton, QVBoxLayout, QWidget)
 
 from apps.app_info import App_name
 from apps.components.Media_Archival.depends.media_viewport import MediaViewport
-from apps.methods.dock_panels import add_outer_dock, make_outer_mw
+from apps.methods.dock_panels import add_outer_dock, add_title_widget, make_outer_mw
 from apps.methods.imgfactory_svg_icons import SVGIconFactory
 from apps.methods.statusbar_func import register_statusbar
 from apps.methods.titlebar_func import TitlebarMixin
@@ -69,7 +70,7 @@ class MediaSetupUIMixin(TitlebarMixin): #vers 1
         for button in (self.scan_btn, self.start_btn, self.stop_btn):
             layout.addWidget(button)
 
-    def setup_ui(self): #vers 1
+    def setup_ui(self): #vers 2
         """Titlebar, docks around the viewport, status bar."""
         layout = QVBoxLayout(self)
         layout.setContentsMargins(5, 5, 5, 5)
@@ -79,9 +80,13 @@ class MediaSetupUIMixin(TitlebarMixin): #vers 1
         self._outer_mw = make_outer_mw(self._create_centre_panel())
         locations = add_outer_dock(self, self._outer_mw, "Locations", self._create_locations_panel(), 180)
         media = add_outer_dock(self, self._outer_mw, "Media", self._create_media_panel(), 320)
+        add_title_widget(locations, self._title_button('add_icon', "Add a folder to scan", self._add_location))
+        add_title_widget(locations, self._title_button('delete_icon', "Remove the selected folder from the list; "
+                                                       "files are kept", self._remove_location))
+        add_title_widget(media, self.media_tabs, 1)     # right after the name
         self._outer_mw.splitDockWidget(locations, media, Qt.Orientation.Vertical)
         self._outer_docks = [locations, media]
-        self._outer_mw.resizeDocks([locations, media], [150, 600], Qt.Orientation.Vertical)
+        self._outer_mw.resizeDocks([locations, media], [120, 630], Qt.Orientation.Vertical)
         self._outer_mw.resizeDocks([media], [620], Qt.Orientation.Horizontal)
         layout.addWidget(self._outer_mw, 1)
         status = self._create_status_bar()
@@ -102,29 +107,28 @@ class MediaSetupUIMixin(TitlebarMixin): #vers 1
         self._panel_buttons.append((button, icon))
         return button
 
-    def _create_locations_panel(self) -> QWidget: #vers 1
-        """Saved folders; untick to skip one."""
-        panel = QFrame()
-        panel.setFrameStyle(QFrame.Shape.StyledPanel)
-        layout = QVBoxLayout(panel)
-        layout.setContentsMargins(5, 5, 5, 5)
+    def _title_button(self, icon, tip, slot) -> QToolButton: #vers 1
+        """Icon button for a dock title bar."""
+        button = QToolButton()
+        button.setIcon(getattr(SVGIconFactory, icon)(16, self._get_icon_color()))
+        button.setToolTip(tip)
+        button.clicked.connect(lambda _checked=False: slot())
+        self._panel_buttons.append((button, icon))
+        return button
+
+    def _create_locations_panel(self) -> QWidget: #vers 2
+        """Saved folders; untick to skip one. Add / Remove are in the title bar."""
         self.location_list = QListWidget()
         self.location_list.setAlternatingRowColors(True)
         self.location_list.itemChanged.connect(self._location_toggled)
-        layout.addWidget(self.location_list)
-        row = QHBoxLayout()
-        row.addWidget(self._panel_button('add_icon', "Add a folder to scan", self._add_location, "Add"))
-        row.addWidget(self._panel_button('delete_icon', "Remove from the list; files are kept",
-                                         self._remove_location, "Remove"))
-        row.addStretch()
-        layout.addLayout(row)
-        return panel
+        return self.location_list
 
-    def _create_media_panel(self) -> QWidget: #vers 1
-        """Media Files, Transfer and Log tabs."""
+    def _create_media_panel(self) -> QWidget: #vers 2
+        """Media Files, Transfer and Log pages; their tabs sit in the title bar."""
         files = QWidget()
         layout = QVBoxLayout(files)
-        layout.setContentsMargins(5, 5, 5, 5)
+        layout.setContentsMargins(2, 2, 2, 2)
+        layout.setSpacing(3)
         row = QHBoxLayout()
         self.search_box = QLineEdit()
         self.search_box.setPlaceholderText("Search files...")
@@ -165,12 +169,17 @@ class MediaSetupUIMixin(TitlebarMixin): #vers 1
         self.media_stack.addWidget(self.thumb_table)
         layout.addWidget(self.media_stack)
 
-        self.media_tabs = QTabWidget()
-        self.media_tabs.setDocumentMode(True)
-        self.media_tabs.addTab(files, "Media Files")
-        self.media_tabs.addTab(self._create_transfer_tab(), "Transfer")
-        self.media_tabs.addTab(self._create_log_tab(), "Log")
-        return self.media_tabs
+        pages = QStackedWidget()
+        self.media_tabs = QTabBar()
+        self.media_tabs.setDrawBase(False)
+        self.media_tabs.setExpanding(False)
+        self.media_tabs.setUsesScrollButtons(True)      # narrow panel: tabs scroll
+        self.media_tabs.currentChanged.connect(pages.setCurrentIndex)
+        for name, page in (("Media Files", files), ("Transfer", self._create_transfer_tab()),
+                           ("Log", self._create_log_tab())):
+            pages.addWidget(page)
+            self.media_tabs.addTab(name)
+        return pages
 
     def _create_transfer_tab(self) -> QWidget: #vers 1
         """Export / import with the other machine."""
