@@ -1,5 +1,7 @@
-#this belongs in root /ChangeLog.md - Version: 10
+#this belongs in root /ChangeLog.md - Version: 11
 
+- Dec 16 2026 - App Settings v111: Demo Window button - all controls, window parts and display options on one page, any theme or your unsaved changes, live. Use This passes the choice back.
+- Dec 16 2026 - App Settings v111: progress bars follow the theme (palette accent colour was never set); percentage centred with bevels on.
 - Dec 16 2026 - App Settings v110: picking a theme no longer writes white menus into it; colours a theme leaves out follow the theme (menu = button colour) and are not saved.
 - Dec 16 2026 - Presets: both H.265 sets now quality 35 (QC35), were 32 and 36.
 - Dec 16 2026 - Presets: AV1 NVENC, H.264, H.265 and H.265 NVENC at 480p, 576p, 720p, 1080p. Encode ribbon gets 480p / 576p / 720p / 1080p buttons.
