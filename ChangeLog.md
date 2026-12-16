@@ -1,5 +1,6 @@
-#this belongs in root /ChangeLog.md - Version: 9
+#this belongs in root /ChangeLog.md - Version: 10
 
+- Dec 16 2026 - App Settings v110: picking a theme no longer writes white menus into it; colours a theme leaves out follow the theme (menu = button colour) and are not saved.
 - Dec 16 2026 - Presets: both H.265 sets now quality 35 (QC35), were 32 and 36.
 - Dec 16 2026 - Presets: AV1 NVENC, H.264, H.265 and H.265 NVENC at 480p, 576p, 720p, 1080p. Encode ribbon gets 480p / 576p / 720p / 1080p buttons.
 - Dec 16 2026 - Tests use their own presets (tests/presets), so the presets folder can change freely.
