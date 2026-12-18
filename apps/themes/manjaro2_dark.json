@@ -148,7 +148,9 @@
     "language": "en_GB",
     "date_format_idx": 0,
     "number_format_idx": 0,
-    "panel_effect_type": "none"
+    "panel_effect_type": "none",
+    "menu_bg": "#ffffff",
+    "ribbon_bg": "#131328"
   },
   "created": "2025-08-12 00:04",
   "menus": {
